@@ -32,7 +32,7 @@ def render(project, out, piper_model=None, preview=False):
             frames=round(sec*fps); sec=frames/fps
             if s.get('image'):
                 im=ImageOps.fit(Image.open(base/s['image']).convert('RGB'),(w,h))
-            else:
+            elif base.name == 'autoencoder':
                 im=Image.new('RGB',(w,h),'#0F172A'); d=ImageDraw.Draw(im)
                 for j in range(5):
                     count=[7,5,2,5,7][j]; y=int(h*(.24+j*.12)); xs=[int(w*(k+1)/(count+1)) for k in range(count)]
@@ -42,6 +42,10 @@ def render(project, out, piper_model=None, preview=False):
                     for x in xs:
                         r=w//45; d.ellipse((x-r,y-r,x+r,y+r),fill='#FBBF24' if j==2 else '#22D3EE')
                     prev,py=xs,y
+            else:
+                # Neutral placeholder for topics without a supplied illustration.
+                im=Image.new('RGB',(w,h),'#0F172A'); d=ImageDraw.Draw(im)
+                d.text((w/2,h/2),f'{i+1:02d} / {len(cfg["scenes"]):02d}',font=font(w//11),fill='#FBBF24',anchor='mm')
             d=ImageDraw.Draw(im); title=s.get('title',cfg.get('title',''))
             d.rectangle((0,0,w,int(h*.17)),fill='#0F172A')
             d.multiline_text((w/2,h*.085),textwrap.fill(title,24),font=font(w//17),fill='#67E8F9',anchor='mm',align='center')
