@@ -2,6 +2,7 @@ import argparse, json, shutil, subprocess, tempfile, textwrap
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from science import DiagramFrames, resolve_diagram, run_frames
+from music import music_source, write_soundtrack, generated_mix_filter
 
 ROOT = Path(__file__).resolve().parent
 
@@ -18,6 +19,7 @@ def duration(p):
 
 def render(project, out, piper_model=None, preview=False):
     cfg=json.loads(project.read_text(encoding='utf-8')); base=project.parent
+    music_kind, music_value, music_volume = music_source(cfg)
     w,h=(360,640) if preview else (1080,1920); fps=30
     out.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
@@ -102,7 +104,11 @@ def render(project, out, piper_model=None, preview=False):
         if not clips: raise ValueError('No scenes')
         listing=tmp/'concat.txt'; listing.write_text(''.join(f"file '{p.as_posix()}'\n" for p in clips),encoding='utf-8')
         joined=tmp/'joined.mp4'; run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',listing,'-c','copy',joined])
-        if cfg.get('music'):
+        if music_kind == 'generated' and music_volume > 0:
+            # Match the final joined media duration (including optional voice extensions).
+            track = write_soundtrack(tmp/'soundtrack.wav', music_value, duration(joined))
+            run(['ffmpeg','-v','error','-y','-i',joined,'-i',track,'-filter_complex',generated_mix_filter(music_volume),'-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-ar','48000','-movflags','+faststart',out])
+        elif music_kind == 'file':
             run(['ffmpeg','-v','error','-y','-i',joined,'-stream_loop','-1','-i',base/cfg['music'],'-filter_complex','[1:a]volume=0.12[m];[0:a][m]amix=inputs=2:duration=first:normalize=0[a]','-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-movflags','+faststart',out])
         else: run(['ffmpeg','-v','error','-y','-i',joined,'-c','copy','-movflags','+faststart',out])
     print(out)
