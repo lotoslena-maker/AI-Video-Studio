@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Курс про штучний інтелект · AI Video Studio</title>
+  <link rel="stylesheet" href="catalog.css">
+</head>
+<body>
+  <a class="skip-link" href="#courseMain">Перейти до уроків</a>
+  <header class="shell header"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">AI</span><span>AI Video Studio<small>Навчальна лабораторія</small></span></a><a class="editor-link" href="../index.html">Відкрити відеостудію ↗</a></header>
+  <main id="courseMain" class="shell" tabindex="-1">
+    <section class="hero" aria-labelledby="courseTitle"><div><p class="eyebrow">Пояснення → дослід → самоперевірка</p><h1 id="courseTitle">Як працює<br>штучний інтелект</h1><p>Почни з числового прикладу. Зміни умови, перевір відповідь і поясни, що показують дані.</p><div class="tags"><span>Українською</span><span>Без реєстрації</span><span>Відповіді у твоєму браузері</span></div></div><aside class="hero-panel"><strong class="hero-count">10<span> / 10</span></strong><h2>Десять інтерактивних уроків</h2><p>Чотири модулі: від представлення даних до інструментів, агентів і навчання з підкріпленням.</p><a class="primary" href="../learn/index.html">Почати з автоенкодера →</a></aside></section>
+    <section class="toolbar" aria-label="Прогрес курсу"><div><h2>Обери свій урок</h2><p id="courseSummary" role="status" aria-live="polite">Читаємо локальний прогрес…</p></div><button type="button" id="refreshProgress">Оновити прогрес</button></section>
+    <p class="notice">Індикатор показує виконані активності. Правильність числових відповідей і тестів відображається окремо в уроці; відкриті пояснення потребують самоперевірки або відгуку викладача.</p>
+    <div id="catalogError" class="notice error" role="alert" hidden></div>
+    <div id="moduleList"></div>
+    <section class="course-tools" aria-labelledby="backupTitle">
+      <div class="toolbar"><div><h2 id="backupTitle">Моя робота й резервна копія</h2><p>Збережи відповіді всіх уроків одним файлом або переглянь раніше збережену копію.</p></div></div>
+      <div class="backup-actions"><button type="button" id="exportCourseJSON">Зберегти копію курсу (JSON)</button><button type="button" id="exportCourseMD">Мій підсумок (Markdown)</button><button type="button" id="openCourseBackup">Відкрити копію для перегляду</button><input id="courseBackupFile" type="file" accept="application/json,.json" hidden></div>
+      <p id="backupMessage" class="notice" role="status" aria-live="polite" hidden></p>
+      <div id="backupPreview" class="backup-preview" hidden><h3>Перегляд збереженої копії</h3><p id="backupSummary"></p><label for="backupLesson">Урок у копії</label><select id="backupLesson"></select><div class="backup-actions"><button type="button" id="extractLessonJSON">Завантажити JSON цього уроку</button><button type="button" id="exportBackupMD">Підсумок із цієї копії</button><button type="button" id="closeBackup">Закрити перегляд</button></div><p>Перегляд не змінює поточні відповіді. Щоб продовжити роботу з копії, завантаж JSON потрібного уроку, відкрий цей урок і натисни «Відкрити JSON».</p></div>
+      <p class="notice">Файли читаються тільки у браузері. Автоматичного надсилання викладачу або серверу немає.</p>
+    </section>
+    <section class="help" aria-labelledby="helpTitle"><h2 id="helpTitle">Продовжуй у зручному темпі</h2><div class="help-grid"><article><span class="eyebrow">01 / Окрема робота</span><h3>Кожен урок пам’ятає відповіді</h3><p>Можна переходити між темами. Збереження відбувається у цьому браузері; чужі відповіді або відеопроєкти не змінюються.</p></article><article><span class="eyebrow">02 / Власна копія</span><h3>Збережи JSON перед виходом</h3><p>У кожному уроці є кнопки для завантаження та відкриття JSON. Це допоможе перенести роботу на інший пристрій або відновити її після очищення браузера.</p></article><article><span class="eyebrow">03 / Для викладача</span><h3>Обговорюй пояснення</h3><p>Попроси слухача завантажити підсумок Markdown. Кількість виконаних дій сама по собі не доводить розуміння теми.</p></article></div></section>
+  </main>
+  <footer class="shell footer"><span>AI Video Studio · v2.0</span><span>Уроки не запускають створення відео.</span></footer>
+  <noscript><p class="shell notice">Для інтерактивних уроків увімкни JavaScript. Текстові матеріали є у папці courses/ai_foundations завантаженого пакета.</p></noscript>
+  <script src="../learn/course-core.js"></script>
+  <script src="catalog-data.js"></script>
+  <script src="catalog.js"></script>
+  <script src="course-tools.js"></script>
+</body>
+</html>

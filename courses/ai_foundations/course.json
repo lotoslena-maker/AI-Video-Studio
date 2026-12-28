@@ -1,13 +1,13 @@
 {
   "schema": "avs.course/1",
-  "artifact_type": "course_blueprint",
+  "artifact_type": "interactive_course",
   "id": "ai_foundations",
-  "version": 2,
+  "version": 4,
   "language": "uk",
   "title": "Як працює штучний інтелект: пояснення, дослід і перевірка",
   "audience": "Дорослі слухачі та викладачі, які знайомляться з механізмами ШІ й навчаються перевіряти їхні результати.",
-  "status": "pilot",
-  "description": "План десяти уроків із одним написаним уроком та окремим браузерним пілотом. Маніфест не запускає відеорендеринг; дев’ять уроків залишаються запланованими.",
+  "status": "released",
+  "description": "Курс із десяти інтерактивних українських уроків у чотирьох модулях. Відповіді зберігаються локально; платні API та сервер не потрібні.",
   "learning_outcomes": [
     "Пояснити роль даних, представлення, навчання та перевірки на конкретному прикладі.",
     "Розрізняти результат окремого прикладу і середній результат на вибірці.",
@@ -15,21 +15,40 @@
     "Відтворити просту перевірку за збереженими даними й описати її обмеження."
   ],
   "delivery": {
-    "current": "Браузерний пілот одного уроку, Markdown-матеріали та JSON-план. Відеосценарії обробляються окремим CLI.",
-    "course_player": false,
+    "current": "Статичний каталог, десять браузерних уроків, локальний прогрес, резервна копія курсу й Markdown для викладача. Відеостудія збережена як окремий інструмент.",
+    "course_player": true,
     "lms_export": false,
     "automatic_grading": true,
     "paid_services_required": false,
     "video_rendering_performed": false,
     "lesson_player": {
       "status": "available",
-      "scope": "single_lesson",
+      "scope": "ten_lessons",
       "path": "../../docs/learn/index.html",
       "lesson_source": "../../docs/learn/lesson-data.json",
       "network_required_for_lesson": false,
-      "live_browser_tested": false
+      "live_browser_tested": false,
+      "additional_paths": [
+        "../../docs/learn/cnn/index.html",
+        "../../docs/learn/labs/index.html"
+      ]
     },
-    "grading_scope": "Формувальна перевірка числової відповіді та трьох закритих запитань у пілоті. Зміст прогнозу й рефлексії не оцінюється автоматично; сертифікації немає."
+    "grading_scope": "У кожному з десяти уроків: одна числова вправа і три закриті запитання з поясненнями. Прогнози та рефлексії потребують власної або викладацької перевірки; сертифікації немає.",
+    "course_catalog": {
+      "path": "../../docs/course/index.html",
+      "status": "available",
+      "available_lessons": 10,
+      "planned_lessons": 0,
+      "progress_read_only": true,
+      "central_gradebook": false
+    },
+    "course_player_mode": "independent_browser_lessons",
+    "course_backup": {
+      "format": "avs.course-backup/1",
+      "local_only": true,
+      "import_mode": "read_only_preview_and_extract_one_lesson",
+      "bulk_storage_replacement": false
+    }
   },
   "modules": [
     {
@@ -82,13 +101,31 @@
         {
           "id": "cnn_features",
           "title": "CNN: від локального фільтра до карти ознак",
-          "status": "planned",
+          "status": "authored",
           "topic_project": "cnn",
           "video": {
             "project": "cnn",
-            "status": "planned"
+            "status": "not_rendered"
           },
-          "next_authoring_step": "Підготувати один числовий приклад згортки та окреме завдання на пулінг."
+          "lesson_file": "lessons/cnn_features/lesson.md",
+          "teacher_notes_file": "lessons/cnn_features/teacher_notes.md",
+          "data_file": "../../docs/learn/cnn/demo-data.json",
+          "estimated_learning_minutes": 22,
+          "estimate_note": "Орієнтир для планування; час проходження слухачами ще не вимірювався.",
+          "player": {
+            "path": "../../docs/learn/cnn/index.html",
+            "lesson_id": "cnn-foundations",
+            "lesson_version": 1,
+            "status": "available"
+          },
+          "assessment": {
+            "mode": "formative_self_check_and_teacher_review",
+            "numeric_practice_questions": 1,
+            "formative_questions": 3,
+            "automatic_open_response_grading": false,
+            "activity_completion_is_mastery": false,
+            "certification_claim": false
+          }
         }
       ]
     },
@@ -99,32 +136,89 @@
       "lessons": [
         {
           "id": "rnn_sequence",
-          "title": "RNN і LSTM: контекст у послідовності",
-          "status": "planned",
+          "title": "RNN і LSTM: як попередній стан впливає на наступний",
+          "status": "authored",
           "topic_project": "rnn",
           "video": {
             "project": "rnn",
-            "status": "planned"
+            "status": "not_rendered"
+          },
+          "lesson_file": "lessons/rnn_sequence/lesson.md",
+          "teacher_notes_file": "lessons/rnn_sequence/teacher_notes.md",
+          "data_file": "../../docs/learn/labs/lessons.json",
+          "estimated_learning_minutes": 22,
+          "estimate_note": "Орієнтир для заняття; фактичний час проходження не вимірювався.",
+          "player": {
+            "path": "../../docs/learn/labs/index.html?lesson=rnn_sequence",
+            "lesson_id": "rnn-foundations",
+            "lesson_version": 1,
+            "status": "available"
+          },
+          "assessment": {
+            "mode": "formative_self_check_and_teacher_review",
+            "numeric_practice_questions": 1,
+            "formative_questions": 3,
+            "automatic_open_response_grading": false,
+            "activity_completion_is_mastery": false,
+            "certification_claim": false
           }
         },
         {
           "id": "transformer_attention",
-          "title": "Transformer: як працює увага",
-          "status": "planned",
+          "title": "Transformer: як увага зважує значення",
+          "status": "authored",
           "topic_project": "transformer",
           "video": {
             "project": "transformer",
-            "status": "planned"
+            "status": "not_rendered"
+          },
+          "lesson_file": "lessons/transformer_attention/lesson.md",
+          "teacher_notes_file": "lessons/transformer_attention/teacher_notes.md",
+          "data_file": "../../docs/learn/labs/lessons.json",
+          "estimated_learning_minutes": 24,
+          "estimate_note": "Орієнтир для заняття; фактичний час проходження не вимірювався.",
+          "player": {
+            "path": "../../docs/learn/labs/index.html?lesson=transformer_attention",
+            "lesson_id": "attention-foundations",
+            "lesson_version": 1,
+            "status": "available"
+          },
+          "assessment": {
+            "mode": "formative_self_check_and_teacher_review",
+            "numeric_practice_questions": 1,
+            "formative_questions": 3,
+            "automatic_open_response_grading": false,
+            "activity_completion_is_mastery": false,
+            "certification_claim": false
           }
         },
         {
           "id": "llm_limits",
-          "title": "LLM: продовження тексту та перевірка тверджень",
-          "status": "planned",
+          "title": "LLM: наступний токен і перевірка тверджень",
+          "status": "authored",
           "topic_project": "llm",
           "video": {
             "project": "llm",
-            "status": "planned"
+            "status": "not_rendered"
+          },
+          "lesson_file": "lessons/llm_limits/lesson.md",
+          "teacher_notes_file": "lessons/llm_limits/teacher_notes.md",
+          "data_file": "../../docs/learn/labs/lessons.json",
+          "estimated_learning_minutes": 20,
+          "estimate_note": "Орієнтир для заняття; фактичний час проходження не вимірювався.",
+          "player": {
+            "path": "../../docs/learn/labs/index.html?lesson=llm_limits",
+            "lesson_id": "llm-foundations",
+            "lesson_version": 1,
+            "status": "available"
+          },
+          "assessment": {
+            "mode": "formative_self_check_and_teacher_review",
+            "numeric_practice_questions": 1,
+            "formative_questions": 3,
+            "automatic_open_response_grading": false,
+            "activity_completion_is_mastery": false,
+            "certification_claim": false
           }
         }
       ]
@@ -136,32 +230,89 @@
       "lessons": [
         {
           "id": "rag_evidence",
-          "title": "RAG: відповідь із перевірюваною опорою на джерела",
-          "status": "planned",
+          "title": "RAG: від пошуку уривка до перевірюваної опори",
+          "status": "authored",
           "topic_project": "rag",
           "video": {
             "project": "rag",
-            "status": "planned"
+            "status": "not_rendered"
+          },
+          "lesson_file": "lessons/rag_evidence/lesson.md",
+          "teacher_notes_file": "lessons/rag_evidence/teacher_notes.md",
+          "data_file": "../../docs/learn/labs/lessons.json",
+          "estimated_learning_minutes": 22,
+          "estimate_note": "Орієнтир для заняття; фактичний час проходження не вимірювався.",
+          "player": {
+            "path": "../../docs/learn/labs/index.html?lesson=rag_evidence",
+            "lesson_id": "rag-foundations",
+            "lesson_version": 1,
+            "status": "available"
+          },
+          "assessment": {
+            "mode": "formative_self_check_and_teacher_review",
+            "numeric_practice_questions": 1,
+            "formative_questions": 3,
+            "automatic_open_response_grading": false,
+            "activity_completion_is_mastery": false,
+            "certification_claim": false
           }
         },
         {
           "id": "mcp_tools",
-          "title": "MCP: від опису інструмента до результату виклику",
-          "status": "planned",
+          "title": "MCP: від опису інструмента до перевіреного результату",
+          "status": "authored",
           "topic_project": "mcp",
           "video": {
             "project": "mcp",
-            "status": "planned"
+            "status": "not_rendered"
+          },
+          "lesson_file": "lessons/mcp_tools/lesson.md",
+          "teacher_notes_file": "lessons/mcp_tools/teacher_notes.md",
+          "data_file": "../../docs/learn/labs/lessons.json",
+          "estimated_learning_minutes": 22,
+          "estimate_note": "Орієнтир для заняття; фактичний час проходження не вимірювався.",
+          "player": {
+            "path": "../../docs/learn/labs/index.html?lesson=mcp_tools",
+            "lesson_id": "mcp-foundations",
+            "lesson_version": 1,
+            "status": "available"
+          },
+          "assessment": {
+            "mode": "formative_self_check_and_teacher_review",
+            "numeric_practice_questions": 1,
+            "formative_questions": 3,
+            "automatic_open_response_grading": false,
+            "activity_completion_is_mastery": false,
+            "certification_claim": false
           }
         },
         {
           "id": "agent_control",
-          "title": "AI-агент: дія, перевірка та межі повноважень",
-          "status": "planned",
+          "title": "AI-агент: спроба, перевірка й межа повноважень",
+          "status": "authored",
           "topic_project": "ai_agents",
           "video": {
             "project": "ai_agents",
-            "status": "planned"
+            "status": "not_rendered"
+          },
+          "lesson_file": "lessons/agent_control/lesson.md",
+          "teacher_notes_file": "lessons/agent_control/teacher_notes.md",
+          "data_file": "../../docs/learn/labs/lessons.json",
+          "estimated_learning_minutes": 20,
+          "estimate_note": "Орієнтир для заняття; фактичний час проходження не вимірювався.",
+          "player": {
+            "path": "../../docs/learn/labs/index.html?lesson=agent_control",
+            "lesson_id": "agent-foundations",
+            "lesson_version": 1,
+            "status": "available"
+          },
+          "assessment": {
+            "mode": "formative_self_check_and_teacher_review",
+            "numeric_practice_questions": 1,
+            "formative_questions": 3,
+            "automatic_open_response_grading": false,
+            "activity_completion_is_mastery": false,
+            "certification_claim": false
           }
         }
       ]
@@ -173,22 +324,60 @@
       "lessons": [
         {
           "id": "rl_feedback",
-          "title": "Навчання з підкріпленням: стан, дія, винагорода",
-          "status": "planned",
+          "title": "Навчання з підкріпленням: винагорода зараз і оцінка майбутнього",
+          "status": "authored",
           "topic_project": "reinforcement_learning",
           "video": {
             "project": "reinforcement_learning",
-            "status": "planned"
+            "status": "not_rendered"
+          },
+          "lesson_file": "lessons/rl_feedback/lesson.md",
+          "teacher_notes_file": "lessons/rl_feedback/teacher_notes.md",
+          "data_file": "../../docs/learn/labs/lessons.json",
+          "estimated_learning_minutes": 23,
+          "estimate_note": "Орієнтир для заняття; фактичний час проходження не вимірювався.",
+          "player": {
+            "path": "../../docs/learn/labs/index.html?lesson=rl_feedback",
+            "lesson_id": "rl-foundations",
+            "lesson_version": 1,
+            "status": "available"
+          },
+          "assessment": {
+            "mode": "formative_self_check_and_teacher_review",
+            "numeric_practice_questions": 1,
+            "formative_questions": 3,
+            "automatic_open_response_grading": false,
+            "activity_completion_is_mastery": false,
+            "certification_claim": false
           }
         },
         {
           "id": "dqn_target",
-          "title": "DQN: прогноз Q та побудова навчальної цілі",
-          "status": "planned",
+          "title": "DQN: прогноз Q, навчальна ціль і термінальний перехід",
+          "status": "authored",
           "topic_project": "dqn",
           "video": {
             "project": "dqn",
-            "status": "planned"
+            "status": "not_rendered"
+          },
+          "lesson_file": "lessons/dqn_target/lesson.md",
+          "teacher_notes_file": "lessons/dqn_target/teacher_notes.md",
+          "data_file": "../../docs/learn/labs/lessons.json",
+          "estimated_learning_minutes": 24,
+          "estimate_note": "Орієнтир для заняття; фактичний час проходження не вимірювався.",
+          "player": {
+            "path": "../../docs/learn/labs/index.html?lesson=dqn_target",
+            "lesson_id": "dqn-foundations",
+            "lesson_version": 1,
+            "status": "available"
+          },
+          "assessment": {
+            "mode": "formative_self_check_and_teacher_review",
+            "numeric_practice_questions": 1,
+            "formative_questions": 3,
+            "automatic_open_response_grading": false,
+            "activity_completion_is_mastery": false,
+            "certification_claim": false
           }
         }
       ]
@@ -204,6 +393,11 @@
       "kind": "architecture_reference",
       "url": "https://github.com/DrRomanMykolaichuk/ContentCreator/blob/d80d6dcfa2909b438dee2435ef2c7e75a758c2da/studio/web/sequence.js",
       "note": "Орієнтир для відокремлення курсу, уроку й оцінювання. Реалізацію не скопійовано."
+    },
+    {
+      "kind": "own_data",
+      "path": "../../docs/learn/cnn/demo-data.json",
+      "note": "Власна синтетична матриця та заданий фільтр; числа перевірені прямим розрахунком. Це не результати навченої моделі."
     }
   ]
 }

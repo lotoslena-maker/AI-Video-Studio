@@ -138,6 +138,8 @@ def portable_html():
     html, styles = re.subn(r'<link\s+rel=["\']stylesheet["\']\s+href=["\']course\.css["\']\s*/?>', lambda _: "<style>\n" + css + "\n</style>", html)
     require(styles == 1, "Expected one local stylesheet")
     html = html.replace('href="../index.html"', 'href="https://lotoslena-maker.github.io/AI-Video-Studio/"')
+    html = re.sub(r'<a href="\.\./course/index\.html">.*?</a>', '<span>Каталог — у повному пакеті курсу</span>', html)
+    html = re.sub(r'<a href="cnn/index\.html">.*?</a>', '<span>Другий урок CNN — окремий HTML у пакеті</span>', html)
     return html
 
 
