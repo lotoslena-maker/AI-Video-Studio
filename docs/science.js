@@ -118,10 +118,15 @@
     mode.value=requested;
     if(!mode.value){mode.value='auto';info.textContent='Невідома схема в JSON. Обери підтримувану схему перед експортом.';}
     const effective=requested==='auto'?(allowed.includes(project)?project:null):(allowed.includes(requested)?requested:null);
-    const id=s.image?null:effective;
+    const storyboard=!s.image&&s.storyboard==='autoencoder_demo'&&Number.isInteger(s.story_step)&&s.story_step>=0&&s.story_step<=5;
+    const id=s.image||storyboard?null:effective;
+    tools.hidden=storyboard;
     if(s.image){
       info.textContent='Власне зображення має пріоритет над схемою. Для перегляду додай локальний ескіз.';
       legacy.style.display='none';neutral.style.display=el('previewImage').hidden?'grid':'none';neutral.textContent='Зображення';
+    }else if(storyboard){
+      legacy.style.display='none';neutral.style.display='none';
+      info.textContent='Активний приклад із даними. Вибір звичайної схеми замінить розкадрування лише цієї сцени.';
     }else if(id){
       legacy.style.display='none';neutral.style.display='none';info.textContent=diagrams[id].detail+' · рух даних умовний, не симуляція навчання.';
     }else{
@@ -129,12 +134,12 @@
       info.textContent=requested==='static'?'Статичний режим v1.3.':(requested==='auto'?'Для цієї теми обери наукову схему вручну або додай зображення.':'Невідома схема в JSON. Обери підтримувану схему перед експортом.');
     }
     svg.style.display=id?'':'none';
-    svg.closest('.preview').classList.toggle('science-active',!!id);
+    svg.closest('.preview').classList.toggle('science-active',!!id||storyboard);
     const changed=id!==currentId||currentScene!==selected||currentProject!==project;
     if(changed){stopLoop();elapsed=0;currentId=id;currentScene=selected;currentProject=project;if(id){build(id);draw();}}
     if(id)startLoop();else stopLoop();buttons();
   }
-  mode.onchange=()=>{const s=data.scenes[selected];if(mode.value==='auto')delete s.diagram;else s.diagram=mode.value;display();};
+  mode.onchange=()=>{const s=data.scenes[selected];AVSProject.chooseDiagram(s,mode.value);display();};
   window.updateScientificPreview=update;
   update();
 })();

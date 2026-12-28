@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Автоенкодер — навчальна лабораторія AI Video Studio</title>
+  <link rel="stylesheet" href="course.css">
+</head>
+<body>
+  <a class="skip-link" href="#lessonMain">Перейти до уроку</a>
+  <header class="site-header">
+    <div class="shell header-inner"><div class="brand"><span class="brand-mark" aria-hidden="true">AI</span><div><strong>AI Video Studio</strong><span>Навчальна лабораторія · пілот</span></div></div><span class="small-badge">Один завершений навчальний маршрут</span></div>
+  </header>
+  <main id="lessonMain" class="shell" tabindex="-1">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy"><p class="eyebrow">01 / Дані та компактні представлення</p><h1 id="heroTitle">Автоенкодер: від цифри до реконструкції</h1><p id="heroSubtitle" class="hero-description">Досліди один приклад, перевір числа й сформулюй власне пояснення.</p><div class="hero-tags"><span id="lessonMinutes">≈ 20 хвилин</span><span>5 активностей</span><span>Інтерактивні схеми</span></div></div>
+      <div class="hero-note"><span class="note-number" aria-hidden="true">256 → 8</span><p>Що зберігається<br>у компактному коді?</p><span class="subtle">Пояснення · дослід · перевірка</span></div>
+    </section>
+    <section class="outcomes" aria-label="Навчальні цілі"><h2>Після уроку спробуй пояснити</h2><ul id="outcomes"></ul></section>
+    <div id="fatalError" class="notice error" role="alert" hidden></div>
+    <div id="courseWorkspace" class="workspace">
+      <aside class="sidebar" aria-label="Маршрут уроку">
+        <div class="route-heading"><span class="eyebrow">Твій маршрут</span><strong id="progressText">0 із 5 активностей</strong></div>
+        <div class="progress-track" role="progressbar" id="progressBar" aria-label="Виконані активності" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span id="progressFill"></span></div>
+        <nav aria-label="Розділи уроку"><ol class="steps">
+          <li><button type="button" data-section="predict" id="nav-predict"><span class="step-number">01</span><span><strong>Передбач</strong><small>Запиши початкову думку</small></span><span class="step-done" aria-hidden="true"></span></button></li>
+          <li><button type="button" data-section="explore" id="nav-explore"><span class="step-number">02</span><span><strong>Досліди</strong><small>Шість етапів перетворення</small></span><span class="step-done" aria-hidden="true"></span></button></li>
+          <li><button type="button" data-section="practice" id="nav-practice"><span class="step-number">03</span><span><strong>Порахуй</strong><small>Перевір MSE на 4 пікселях</small></span><span class="step-done" aria-hidden="true"></span></button></li>
+          <li><button type="button" data-section="check" id="nav-check"><span class="step-number">04</span><span><strong>Перевір себе</strong><small>Три запитання з розбором</small></span><span class="step-done" aria-hidden="true"></span></button></li>
+          <li><button type="button" data-section="reflect" id="nav-reflect"><span class="step-number">05</span><span><strong>Поясни</strong><small>Підсумок і власна копія</small></span><span class="step-done" aria-hidden="true"></span></button></li>
+        </ol></nav>
+        <p class="progress-note">Прогрес показує виконання активностей. Правильність відповідей відображається окремо.</p>
+        <div class="save-box"><span class="eyebrow">Твоя робота</span><p id="saveStatus" role="status" aria-live="polite">Завантаження локального прогресу…</p><div class="file-actions"><button type="button" id="exportJSON" class="secondary">Зберегти JSON</button><button type="button" id="importProgress" class="quiet">Відкрити JSON</button></div><input type="file" id="progressFile" accept="application/json,.json" hidden><button type="button" id="exportMD" class="text-button">Завантажити підсумок .md</button><button type="button" id="resetProgress" class="text-button muted-button">Почати заново</button></div>
+      </aside>
+      <div class="lesson-content">
+        <div id="globalMessage" class="notice" role="status" aria-live="polite" hidden></div>
+        <section id="panel-predict" class="activity" aria-labelledby="heading-predict">
+          <div class="activity-top"><span class="eyebrow">Крок 01</span><span class="activity-kind">Власний прогноз</span></div>
+          <h2 id="heading-predict" tabindex="-1">Спочатку — твоя гіпотеза</h2><p id="predictionPrompt" class="lead"></p>
+          <label for="prediction">Що, на твою думку, станеться?</label><textarea id="prediction" rows="6" placeholder="Запиши 1–3 речення. Пізніше повернешся до свого прогнозу." aria-describedby="predictionCounter"></textarea><div class="field-footer"><span>Вільну відповідь не оцінює алгоритм.</span><span id="predictionCounter">0 / 2000</span></div>
+          <details class="hint"><summary>Потрібна підказка?</summary><p id="predictionHint"></p></details>
+          <div class="callout"><strong>Збережи початкову думку.</strong><p>Помилковий прогноз теж корисний: після дослідження можна пояснити, що саме змінило твоє розуміння.</p></div>
+        </section>
+        <section id="panel-explore" class="activity" aria-labelledby="heading-explore" hidden>
+          <div class="activity-top"><span class="eyebrow">Крок 02</span><span class="activity-kind">Збережений експеримент</span></div>
+          <h2 id="heading-explore" tabindex="-1">Простеж шлях одного зображення</h2><p id="exploreIntro" class="lead"></p>
+          <div id="stageTabs" class="stage-tabs" aria-label="Етапи прикладу"></div>
+          <figure class="experiment"><div class="experiment-header"><span id="stageEyebrow">Етап 1 / 6</span><span class="recorded-badge"><span aria-hidden="true"></span>Записані дані</span></div><canvas id="experimentCanvas" width="720" height="440" role="img" aria-describedby="stageBody stageTakeaway">Числові значення та пояснення наведено після рисунка.</canvas><figcaption id="stageTitle"></figcaption></figure>
+          <div id="checkpointControls" class="checkpoint-control" hidden><label for="checkpointSlider">Записаний крок навчання <strong id="checkpointValue"></strong></label><input id="checkpointSlider" type="range" min="0" max="6" step="1" value="6"><p>Повзунок показує збережені реконструкції. Нове навчання не запускається.</p></div>
+          <p id="stageBody" class="stage-body"></p><div id="stageTakeaway" class="takeaway"></div>
+          <div class="table-scroll"><table class="data-table"><caption id="dataCaption">Числа цього етапу</caption><thead><tr><th scope="col">Показник</th><th scope="col">Значення</th></tr></thead><tbody id="dataRows"></tbody></table></div>
+          <p id="stageVisitStatus" class="subtle" aria-live="polite"></p>
+        </section>
+        <section id="panel-practice" class="activity" aria-labelledby="heading-practice" hidden>
+          <div class="activity-top"><span class="eyebrow">Крок 03</span><span class="activity-kind">Числова вправа</span></div>
+          <h2 id="heading-practice" tabindex="-1">Порахуй похибку самостійно</h2><p id="practicePrompt" class="lead"></p><p class="formula" aria-label="MSE дорівнює середньому квадратів різниць">MSE = сума (вхід − реконструкція)² / кількість пікселів</p>
+          <div class="table-scroll"><table class="data-table practice-table"><caption>Окремий навчальний приклад із чотирьох пікселів</caption><thead><tr><th scope="col">Піксель</th><th scope="col">Вхід</th><th scope="col">Реконструкція</th></tr></thead><tbody id="practiceRows"></tbody></table></div>
+          <div class="answer-row"><div><label for="practiceAnswer">Твоя MSE</label><input id="practiceAnswer" type="text" inputmode="decimal" autocomplete="off" placeholder="Наприклад: 0,02" aria-describedby="practiceFormat"><small id="practiceFormat">Число від 0 до 1; кома й крапка підтримуються.</small></div><button type="button" id="checkPractice" class="primary">Перевірити число</button></div>
+          <div id="practiceFeedback" class="feedback" role="status" aria-live="polite" hidden></div>
+          <details class="hint"><summary>Підказка до обчислення</summary><p id="practiceHint"></p></details>
+          <details class="code-example"><summary>Перевірити вручну за допомогою Python</summary><p>Код наведено для читання або ручного запуску у власному Python. Сторінка його не виконує.</p><pre><code id="practiceCode"></code></pre></details>
+        </section>
+        <section id="panel-check" class="activity" aria-labelledby="heading-check" hidden>
+          <div class="activity-top"><span class="eyebrow">Крок 04</span><span class="activity-kind">Формувальна самоперевірка</span></div>
+          <h2 id="heading-check" tabindex="-1">Перевір, що саме пояснюють дані</h2><p class="lead">Обери по одній відповіді. Після перевірки прочитай розбір; можна змінити відповідь і спробувати знову.</p><div id="questionList"></div><button type="button" id="checkQuiz" class="primary">Перевірити три відповіді</button><div id="quizSummary" class="feedback" role="status" aria-live="polite" hidden></div>
+          <p class="subtle">Це навчальна самоперевірка. Результат не є сертифікатом чи захищеним іспитом.</p>
+        </section>
+        <section id="panel-reflect" class="activity" aria-labelledby="heading-reflect" hidden>
+          <div class="activity-top"><span class="eyebrow">Крок 05</span><span class="activity-kind">Підсумкове пояснення</span></div>
+          <h2 id="heading-reflect" tabindex="-1">Сформулюй висновок із межами</h2><p id="reflectionPrompt" class="lead"></p>
+          <details class="hint"><summary>Мій початковий прогноз</summary><p id="previousPrediction" class="pre-line"></p></details>
+          <label for="reflection">Твоє пояснення</label><textarea id="reflection" rows="7" placeholder="Що показали дані? Чого з них ще не можна стверджувати?" aria-describedby="reflectionCounter"></textarea><div class="field-footer"><span>Перевір себе за критеріями нижче або попроси відгук викладача.</span><span id="reflectionCounter">0 / 2000</span></div>
+          <ul id="reflectionRubric" class="rubric-list"></ul><div id="lessonSummary" class="summary-card" aria-live="polite"></div>
+          <div class="callout"><strong>Збережи свою роботу.</strong><p>JSON дозволяє продовжити урок в іншому браузері. Markdown містить відповіді й підсумок для власних нотаток або обговорення з викладачем. Файли нікому не надсилаються автоматично.</p></div>
+        </section>
+        <div class="lesson-navigation"><button type="button" id="previousSection" class="secondary">← Попередній крок</button><span id="sectionPosition">Крок 1 із 5</span><button type="button" id="nextSection" class="primary">Далі →</button></div>
+      </div>
+    </div>
+    <details class="sources"><summary>Джерела, дані та межі пілота</summary><p>Урок використовує збережений синтетичний експеримент. Модель не навчається під час перегляду. Тут працює один урок; інші теми курсу ще плануються. Відкриті відповіді потребують самоперевірки або відгуку викладача.</p><ul id="sourcesList"></ul><p>Прогрес зберігається в цьому браузері. Можливість збереження в автономному файлі залежить від дозволів браузера; стеж за повідомленням у блоці «Твоя робота».</p></details>
+  </main>
+  <footer class="shell footer"><span>AI Video Studio · українські навчальні матеріали</span><span>Пілот навчального уроку · v1.6</span></footer>
+  <noscript><p class="shell notice error">Для взаємодії з уроком увімкни JavaScript. Текстові матеріали також є у папці courses/ai_foundations проєкту.</p></noscript>
+  <script src="data.js"></script>
+  <script src="course-core.js"></script>
+  <script src="course-ui.js"></script>
+</body>
+</html>

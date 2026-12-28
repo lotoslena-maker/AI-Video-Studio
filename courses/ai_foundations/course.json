@@ -1,0 +1,209 @@
+{
+  "schema": "avs.course/1",
+  "artifact_type": "course_blueprint",
+  "id": "ai_foundations",
+  "version": 2,
+  "language": "uk",
+  "title": "Як працює штучний інтелект: пояснення, дослід і перевірка",
+  "audience": "Дорослі слухачі та викладачі, які знайомляться з механізмами ШІ й навчаються перевіряти їхні результати.",
+  "status": "pilot",
+  "description": "План десяти уроків із одним написаним уроком та окремим браузерним пілотом. Маніфест не запускає відеорендеринг; дев’ять уроків залишаються запланованими.",
+  "learning_outcomes": [
+    "Пояснити роль даних, представлення, навчання та перевірки на конкретному прикладі.",
+    "Розрізняти результат окремого прикладу і середній результат на вибірці.",
+    "Знайти непідтверджене твердження про ШІ та вказати потрібний доказ.",
+    "Відтворити просту перевірку за збереженими даними й описати її обмеження."
+  ],
+  "delivery": {
+    "current": "Браузерний пілот одного уроку, Markdown-матеріали та JSON-план. Відеосценарії обробляються окремим CLI.",
+    "course_player": false,
+    "lms_export": false,
+    "automatic_grading": true,
+    "paid_services_required": false,
+    "video_rendering_performed": false,
+    "lesson_player": {
+      "status": "available",
+      "scope": "single_lesson",
+      "path": "../../docs/learn/index.html",
+      "lesson_source": "../../docs/learn/lesson-data.json",
+      "network_required_for_lesson": false,
+      "live_browser_tested": false
+    },
+    "grading_scope": "Формувальна перевірка числової відповіді та трьох закритих запитань у пілоті. Зміст прогнозу й рефлексії не оцінюється автоматично; сертифікації немає."
+  },
+  "modules": [
+    {
+      "id": "representations",
+      "title": "Дані та компактні представлення",
+      "outcome": "Пояснити перетворення вхідних даних на ознаки та відрізнити представлення від реконструкції.",
+      "lessons": [
+        {
+          "id": "autoencoder_worked",
+          "title": "Автоенкодер: від цифри до реконструкції",
+          "status": "authored",
+          "topic_project": "autoencoder",
+          "lesson_file": "lesson.md",
+          "teacher_notes_file": "teacher_notes.md",
+          "data_file": "../../docs/data/autoencoder-demo.json",
+          "estimated_learning_minutes": 20,
+          "estimate_note": "Орієнтир для планування заняття; фактичний час проходження не вимірювався.",
+          "video": {
+            "project": "autoencoder_worked",
+            "script": "../../projects/autoencoder_worked/script.json",
+            "status": "not_rendered",
+            "duration_seconds": 55,
+            "voice": "none",
+            "scene_durations_seconds": [
+              7,
+              8,
+              10,
+              9,
+              10,
+              11
+            ]
+          },
+          "assessment": {
+            "mode": "formative_self_check_and_teacher_review",
+            "formative_questions": 3,
+            "transfer_questions": 1,
+            "rubric_max_points": 6,
+            "certification_claim": false,
+            "numeric_practice_questions": 1,
+            "automatic_open_response_grading": false,
+            "activity_completion_is_mastery": false
+          },
+          "player": {
+            "path": "../../docs/learn/index.html",
+            "lesson_id": "autoencoder-foundations",
+            "lesson_version": 1,
+            "status": "available"
+          }
+        },
+        {
+          "id": "cnn_features",
+          "title": "CNN: від локального фільтра до карти ознак",
+          "status": "planned",
+          "topic_project": "cnn",
+          "video": {
+            "project": "cnn",
+            "status": "planned"
+          },
+          "next_authoring_step": "Підготувати один числовий приклад згортки та окреме завдання на пулінг."
+        }
+      ]
+    },
+    {
+      "id": "sequences_and_language",
+      "title": "Послідовності та мовні моделі",
+      "outcome": "Зіставити механізми роботи з послідовністю та пояснити межі згенерованого тексту.",
+      "lessons": [
+        {
+          "id": "rnn_sequence",
+          "title": "RNN і LSTM: контекст у послідовності",
+          "status": "planned",
+          "topic_project": "rnn",
+          "video": {
+            "project": "rnn",
+            "status": "planned"
+          }
+        },
+        {
+          "id": "transformer_attention",
+          "title": "Transformer: як працює увага",
+          "status": "planned",
+          "topic_project": "transformer",
+          "video": {
+            "project": "transformer",
+            "status": "planned"
+          }
+        },
+        {
+          "id": "llm_limits",
+          "title": "LLM: продовження тексту та перевірка тверджень",
+          "status": "planned",
+          "topic_project": "llm",
+          "video": {
+            "project": "llm",
+            "status": "planned"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sources_and_tools",
+      "title": "Джерела, інструменти та контроль",
+      "outcome": "Розрізнити пошук доказів, виклик інструмента й самостійне формування відповіді.",
+      "lessons": [
+        {
+          "id": "rag_evidence",
+          "title": "RAG: відповідь із перевірюваною опорою на джерела",
+          "status": "planned",
+          "topic_project": "rag",
+          "video": {
+            "project": "rag",
+            "status": "planned"
+          }
+        },
+        {
+          "id": "mcp_tools",
+          "title": "MCP: від опису інструмента до результату виклику",
+          "status": "planned",
+          "topic_project": "mcp",
+          "video": {
+            "project": "mcp",
+            "status": "planned"
+          }
+        },
+        {
+          "id": "agent_control",
+          "title": "AI-агент: дія, перевірка та межі повноважень",
+          "status": "planned",
+          "topic_project": "ai_agents",
+          "video": {
+            "project": "ai_agents",
+            "status": "planned"
+          }
+        }
+      ]
+    },
+    {
+      "id": "feedback_and_decisions",
+      "title": "Навчання за зворотним зв'язком",
+      "outcome": "Пояснити зв'язок між дією, винагородою та оцінкою майбутнього результату на синтетичній навчальній задачі.",
+      "lessons": [
+        {
+          "id": "rl_feedback",
+          "title": "Навчання з підкріпленням: стан, дія, винагорода",
+          "status": "planned",
+          "topic_project": "reinforcement_learning",
+          "video": {
+            "project": "reinforcement_learning",
+            "status": "planned"
+          }
+        },
+        {
+          "id": "dqn_target",
+          "title": "DQN: прогноз Q та побудова навчальної цілі",
+          "status": "planned",
+          "topic_project": "dqn",
+          "video": {
+            "project": "dqn",
+            "status": "planned"
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "kind": "own_data",
+      "path": "../../docs/data/autoencoder-demo.json",
+      "note": "Джерело реконструкцій і метрик синтетичного автоенкодера; окремі чотирипіксельні дані вправи містить lesson-data.json."
+    },
+    {
+      "kind": "architecture_reference",
+      "url": "https://github.com/DrRomanMykolaichuk/ContentCreator/blob/d80d6dcfa2909b438dee2435ef2c7e75a758c2da/studio/web/sequence.js",
+      "note": "Орієнтир для відокремлення курсу, уроку й оцінювання. Реалізацію не скопійовано."
+    }
+  ]
+}

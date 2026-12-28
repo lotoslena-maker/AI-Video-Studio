@@ -7,6 +7,8 @@ import json
 import math
 from pathlib import Path
 import subprocess
+import threading
+import time
 from tempfile import TemporaryFile
 from PIL import Image, ImageDraw, ImageFont
 
@@ -126,26 +128,74 @@ class DiagramFrames:
         return im
 
 
-def run_frames(args, animation, frame_count, fps):
-    """Stream raw RGB frames to FFmpeg; no large PNG sequences on disk."""
+def run_frames(args, animation, frame_count, fps, timeout=1200):
+    """Stream frames with a wall-clock deadline, bounded cleanup and real stderr."""
+    if isinstance(frame_count, bool) or not isinstance(frame_count, int) or frame_count < 1:
+        raise ValueError('frame_count must be a positive integer')
+    if not math.isfinite(timeout) or timeout <= 0:
+        raise ValueError('timeout must be positive and finite')
     cmd = [str(x) for x in args]
     with TemporaryFile() as errors:
-        proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=errors)
+        proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=errors, bufsize=0)
+        expired = threading.Event()
+        deadline = time.monotonic()+timeout
+        def stop_on_timeout():
+            expired.set()
+            try:
+                proc.kill()
+            except OSError:
+                pass
+        timer = threading.Timer(timeout, stop_on_timeout)
+        timer.daemon = True
+        timer.start()
+        broken_pipe = False
+        interrupted = None
+        code = None
         try:
             for index in range(frame_count):
-                proc.stdin.write(animation.frame(index/fps).tobytes())
-            proc.stdin.close()
-            code = proc.wait()
+                if expired.is_set():
+                    break
+                frame = memoryview(animation.frame(index/fps).tobytes())
+                # Raw pipes may perform short writes; keep a complete RGB frame.
+                while frame and not expired.is_set():
+                    written = proc.stdin.write(frame)
+                    if not written:
+                        raise BrokenPipeError('FFmpeg stopped accepting frame data')
+                    frame = frame[written:]
         except BrokenPipeError:
-            # Surface the real FFmpeg error, not just EPIPE.
-            proc.stdin.close()
-            code = proc.wait()
-            errors.seek(0)
-            raise RuntimeError('FFmpeg stopped reading frames: '+errors.read().decode('utf-8','replace'))
-        except BaseException:
-            proc.kill()
-            proc.wait()
-            raise
-        if code:
-            errors.seek(0)
-            raise RuntimeError(f'FFmpeg failed ({code}): '+errors.read().decode('utf-8','replace'))
+            broken_pipe = True
+        except BaseException as exc:
+            interrupted = exc
+        finally:
+            # close() can itself raise EPIPE; never let it skip wait()/cleanup.
+            try:
+                proc.stdin.close()
+            except (BrokenPipeError, OSError):
+                broken_pipe = True
+            if interrupted is not None:
+                try:
+                    proc.kill()
+                except OSError:
+                    pass
+            wait_budget = max(.05, deadline-time.monotonic())
+            if broken_pipe or interrupted is not None:
+                wait_budget = min(wait_budget, 5)
+            try:
+                code = proc.wait(timeout=wait_budget)
+            except subprocess.TimeoutExpired:
+                expired.set()
+                try:
+                    proc.kill()
+                except OSError:
+                    pass
+                proc.wait(timeout=5)
+            finally:
+                timer.cancel()
+        errors.seek(0)
+        diagnostic = errors.read(65536).decode('utf-8', 'replace')
+        if interrupted is not None:
+            raise interrupted
+        if expired.is_set():
+            raise TimeoutError('FFmpeg перевищив час виконання: '+diagnostic)
+        if broken_pipe or code:
+            raise RuntimeError(f'FFmpeg завершився з помилкою ({code}): '+diagnostic)

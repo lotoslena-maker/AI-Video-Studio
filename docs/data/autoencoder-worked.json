@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "title": "Автоенкодер: від пікселів до реконструкції",
+  "soundtrack": {"style": "technology", "volume": 0.2},
+  "scenes": [
+    {"title": "Вхідні дані", "narration": "Цифра 8 — це сітка 16 × 16. Кожен піксель має значення яскравості.", "seconds": 7, "storyboard": "autoencoder_demo", "story_step": 0},
+    {"title": "Енкодер", "narration": "Енкодер перетворює 256 значень на компактний код із 8 компонентів.", "seconds": 8, "storyboard": "autoencoder_demo", "story_step": 1},
+    {"title": "Латентний код", "narration": "Вісім чисел разом описують ознаки для відновлення. Їхні значення можуть бути від'ємними.", "seconds": 10, "storyboard": "autoencoder_demo", "story_step": 2},
+    {"title": "Декодер", "narration": "Декодер відновлює 256 значень із коду. Реконструкція наближена.", "seconds": 9, "storyboard": "autoencoder_demo", "story_step": 3},
+    {"title": "Навчання і помилка", "narration": "На записаних кроках видно, як навчання змінює реконструкцію та зменшує помилку.", "seconds": 10, "storyboard": "autoencoder_demo", "story_step": 4},
+    {"title": "Перевірка результату", "narration": "Структуру збережено, частину деталей втрачено. 256 → 8 — це кількість компонентів, а не розмір файлу.", "seconds": 11, "storyboard": "autoencoder_demo", "story_step": 5}
+  ],
+  "provenance": {
+    "data": "docs/data/autoencoder-demo.json",
+    "kind": "recorded_synthetic_experiment",
+    "note": "Збережені результати власного демонстраційного експерименту. Нове навчання під час створення кадрів не виконується."
+  }
+}
