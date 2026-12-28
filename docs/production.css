@@ -1,0 +1,20 @@
+/* Production desk, independent of the course UI. */
+#productionDesk{min-width:0}
+#productionDesk .prod-scroll{overflow-x:auto;margin:14px 0;border:1px solid var(--line,#334155);border-radius:10px}
+#prodBar{display:flex;gap:3px;align-items:stretch;overflow-x:auto;min-height:43px;margin:12px 0}
+#prodBar .prod-segment{flex-basis:0;min-width:34px;padding:6px 8px;border-radius:6px;color:var(--text,#e2e8f0);background:#183047;border:1px solid #42607b}
+#prodBar .prod-active{background:#20586c;border-color:#67e8f9}
+#prodSeek{display:block;width:100%;accent-color:#22d3ee;min-height:34px}
+#prodPosition,#prodSummary{font-variant-numeric:tabular-nums}
+#productionDesk table{border-collapse:collapse;width:100%;min-width:780px;font-size:13px;text-align:left}
+#productionDesk th,#productionDesk td{padding:9px 12px;border-bottom:1px solid var(--line,#334155);vertical-align:top;overflow-wrap:anywhere}
+#productionDesk th{background:#142136;color:#cbd5e1;font-weight:600}
+#productionDesk .prod-current{background:#163241}
+#productionDesk .prod-jump{text-align:left;white-space:normal;min-width:120px}
+#productionDesk .prod-details{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:14px}
+#productionDesk .prod-details section{padding:12px;border:1px solid var(--line,#334155);border-radius:10px;min-width:0}
+#productionDesk .prod-details h3{font-size:15px;margin:0 0 8px}
+#productionDesk ul{margin:8px 0;padding-left:20px;overflow-wrap:anywhere}
+#productionDesk button:focus-visible,#productionDesk input:focus-visible{outline:2px solid #67e8f9;outline-offset:3px}
+#productionDesk button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:600px){#productionDesk .bar{align-items:start;flex-wrap:wrap}#productionDesk .tools{flex-wrap:wrap}}
